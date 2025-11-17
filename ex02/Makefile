@@ -1,4 +1,4 @@
-NAME			=	ex01
+NAME			=	array
 
 SRC_DIR		=	./src/
 OBJ_DIR		=	obj/

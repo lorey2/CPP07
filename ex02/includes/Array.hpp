@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: lorey <lorey@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/16 15:08:32 by lorey             #+#    #+#             */
-/*   Updated: 2025/06/18 19:02:49 by lorey            ###   LAUSANNE.ch       */
+/*   Created: 2025/11/18 00:00:52 by lorey             #+#    #+#             */
+/*   Updated: 2025/11/18 00:00:56 by lorey            ###   LAUSANNE.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,48 +14,61 @@
 
 #include <cstddef>
 #include <iostream>
-#include <ostream>
-template <typename type>
+
+
+template <typename T>
 class Array{
 	private:
-		type *_array;
+		T *_array;
 		unsigned int _size;
 	public:
 		Array(){
 			this->_size = 0;
-			this->_array = new type[_size];
+			this->_array = new T[_size];
 		}
 		Array(unsigned int size){
 			this->_size = size;
-			this->_array = new type[_size];
+			this->_array = new T[_size];
 		}
 		Array(const Array &array){
 			this->_size = array._size;
-			this->_array = NULL;
-			*this = array;
+			this->_array = new T[this->_size]();
+			for (unsigned int i = 0; i < this->_size; i++)
+				this->_array[i] = array._array[i];
 		}
 		~Array(){
 			if (this->_array)
 				delete [] this->_array;
 		}
 		Array &operator=(const Array &array){
-			if (this->_array != NULL)
-				delete [] this->_array;
-			if (array._size != 0){
-				this->_size = array._size;
-				this->_array = new type[this->_size];
-				for (unsigned int i = 0; i < this->_size; i++)
-					this->_array[i] = array._array[i];
+			if (this == &array)
+				return (*this);
+			delete [] this->_array;
+   			this->_size = array._size;
+   			if (this->_size > 0) {
+				this->_array = new T[this->_size];
+			for (unsigned int i = 0; i < this->_size; i++)
+				this->_array[i] = array._array[i];
+ 			} else {
+				this->_array = NULL;
 			}
-			return (*this);
+		return (*this);
 		}
-		type &operator[]( unsigned int index ){
-			if (index >= this->_size || this->_array == NULL){
+		T &operator[]( unsigned int index ){
+			if (index >= this->_size){
 				std::cout << "index: " << index << std::endl;
-				throw Array<type>::InvalidIndexException();
+				throw Array<T>::InvalidIndexException();
 			}
 			return (this->_array[index]);
 		}
+
+		const T &operator[](unsigned int index) const {
+			if (index >= this->_size) {
+				throw InvalidIndexException();
+			}
+			return (this->_array[index]);
+		}
+
 		unsigned int size(){
 			return (this->_size);
 		}
@@ -65,8 +78,8 @@ class Array{
 		};
 };
 
-template< typename type>
-const char	*Array<type>::InvalidIndexException::what() const throw()
+template< typename T>
+const char	*Array<T>::InvalidIndexException::what() const throw()
 {
 	return ("Error: Invalid index");
 }

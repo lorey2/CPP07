@@ -1,4 +1,4 @@
-NAME			=	ex00
+NAME			=	start
 
 SRC_DIR		=	./src/
 OBJ_DIR		=	obj/

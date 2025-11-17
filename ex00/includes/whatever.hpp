@@ -5,29 +5,29 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: lorey <lorey@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/16 15:08:32 by lorey             #+#    #+#             */
-/*   Updated: 2025/06/16 15:16:29 by lorey            ###   LAUSANNE.ch       */
+/*   Created: 2025/11/17 23:58:44 by lorey             #+#    #+#             */
+/*   Updated: 2025/11/17 23:58:49 by lorey            ###   LAUSANNE.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
-template <typename type>
-void swap(type &a, type &b)
+template <typename T>
+void swap(T &a, T &b)
 {
-	type temp = a;
+	T temp = a;
 	a = b;
 	b = temp;
 }
 
-template <typename type>
-type max(const type &a, const type &b)
+template <typename T>
+T max(const T &a, const T &b)
 {
 	return (a > b ? a : b);
 }
 
-template <typename type>
-type min(const type &a, const type &b)
+template <typename T>
+T min(const T &a, const T &b)
 {
 	return (a < b ? a : b);
 }
